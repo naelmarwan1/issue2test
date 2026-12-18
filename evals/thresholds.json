@@ -1,0 +1,9 @@
+{
+  "fail_to_pass_rate": 0.8,
+  "static_pass_rate": 0.9,
+  "judge_pass_rate": 0.7,
+  "untouched_workspace_rate": 1.0,
+  "max_mean_cost_usd": 0.75,
+  "judge_min_kappa": 0.6,
+  "judge_min_agreement": 0.8
+}

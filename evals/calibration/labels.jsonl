@@ -1,0 +1,10 @@
+{"case_id": "001-trim", "test_file": "good_001_trim.py", "label": "pass", "labeler": "seed", "note": "asserts the exact trimmed title"}
+{"case_id": "001-trim", "test_file": "bad_001_trim_vacuous.py", "label": "fail", "labeler": "seed", "note": "contains-text passes with the spaces still there"}
+{"case_id": "004-counter", "test_file": "good_004_counter.py", "label": "pass", "labeler": "seed", "note": ""}
+{"case_id": "004-counter", "test_file": "bad_004_counter_wrong_target.py", "label": "fail", "labeler": "seed", "note": "never checks the number"}
+{"case_id": "005-clear", "test_file": "good_005_clear.py", "label": "pass", "labeler": "seed", "note": ""}
+{"case_id": "005-clear", "test_file": "bad_005_clear_partial.py", "label": "fail", "labeler": "seed", "note": "checks completed items go, not that active ones stay: misses the data loss"}
+{"case_id": "007-escape", "test_file": "good_007_escape.py", "label": "pass", "labeler": "seed", "note": ""}
+{"case_id": "007-escape", "test_file": "bad_007_sleep.py", "label": "fail", "labeler": "seed", "note": "right assertion, but fixed sleeps and a non-waiting assert"}
+{"case_id": "010-persist", "test_file": "good_010_persist.py", "label": "pass", "labeler": "seed", "note": ""}
+{"case_id": "010-persist", "test_file": "bad_010_persist_no_reload.py", "label": "fail", "labeler": "seed", "note": "a hash change is not a reload; state is still in memory"}
