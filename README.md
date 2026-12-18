@@ -16,12 +16,19 @@ That's fail-to-pass, the same idea SWE-bench uses for patches, turned around for
 
 ## How it works
 
-```
-GitHub issue ──► agent (Agent SDK, sandboxed workspace) ──► tests/generated/test_issue_N.py
-                    │ reads docs/app-spec.md
-                    │ runs pytest against the live app until the test fails for the reported reason
-                    ▼
-eval harness ──► static checks ──► fail-to-pass ──► workspace check ──► LLM judge ──► gate
+```mermaid
+flowchart LR
+    issue[GitHub issue] --> agent
+    spec[docs/app-spec.md] --> agent
+    agent["agent (Agent SDK)<br/>read, write, pytest only"] -->|"runs pytest against the buggy app<br/>until it fails for the reported reason"| test[tests/generated/test_issue_N.py]
+    test --> static[static checks]
+    test --> f2p[fail-to-pass]
+    test --> judge[LLM judge]
+    agent --> ws[workspace check]
+    agent --> cost[cost per issue]
+    static & f2p & judge & ws & cost --> gate{"gate<br/>evals/thresholds.json"}
+    gate -->|every gate met| ok[exit 0]
+    gate -->|any gate missed| bad[exit 1]
 ```
 
 **The app under test** (`app/`) is a small app built to the public [TodoMVC spec](https://github.com/tastejs/todomvc/blob/master/app-spec.md). It has ten defects, each behind a switch. `app/serve.py` starts a copy with any set of them turned on, so every golden case has a known-broken build and a known-fixed build.
@@ -48,6 +55,15 @@ Fail-to-pass carries most of the weight. Two details matter:
 
 - **A crash is not a reproduction.** pytest exit code 1 (tests ran and failed) counts. Exit codes 2 to 5 (collection error, usage error, no tests) do not, otherwise a test with a typo "reproduces" every bug.
 - **The checker is tested too.** `tests/unit/` runs a reference test for every golden case through fail-to-pass, and runs known-bad tests to make sure they're rejected. If the harness breaks, that fails before any agent score is believed.
+
+```mermaid
+flowchart TD
+    t[generated test] --> b[pytest on the buggy build]
+    b -->|"exit 1: tests ran and failed"| f[pytest on the fixed build]
+    b -->|"exit 0, 2 to 5, or timeout"| no1[not a reproduction]
+    f -->|"exit 0: passed"| yes[fail-to-pass]
+    f -->|any other exit| no2[does not pass on the fix]
+```
 
 ### The judge, and why it has to earn trust
 
