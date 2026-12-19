@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>issue2test · Social card</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f5f5f5;
+      --color-ink:     #2d3142;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', serif;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1280px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1200px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <h1>issue2test social card</h1>
+
+    <div class="diagram-container">
+      <svg viewBox="0 0 1200 632" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-social-title architecture-social-desc">
+        <title id="architecture-social-title">issue2test: fails on the bug, passes on the fix</title>
+        <desc id="architecture-social-desc">An agent turns a GitHub issue into a Playwright test; the test must fail on the buggy build and pass on the fixed build, an LLM judge reviews its code, and a gate decides from all three.</desc>
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/>
+          </pattern>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+
+        <!-- Headline and dek -->
+        <text x="64" y="108" fill="#2d3142" font-size="40" font-family="'Instrument Serif', serif" letter-spacing="-0.02em">Fails on the bug. Passes on the fix.</text>
+        <text x="64" y="148" fill="#4f5d75" font-size="20" font-style="italic" font-family="'Instrument Serif', serif">issue2test: an agent writes a Playwright test from a GitHub issue</text>
+
+        <!-- Arrows (before nodes) -->
+        <line x1="224" y1="340" x2="264" y2="340" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="448" y1="340" x2="488" y2="340" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M 656,322 H 712 Q 720,322 720,314 V 236 Q 720,228 728,228 H 784" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="656" y1="340" x2="784" y2="340" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M 656,358 H 712 Q 720,358 720,366 V 444 Q 720,452 728,452 H 784" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M 968,228 H 1064 Q 1072,228 1072,236 V 304" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <line x1="968" y1="340" x2="1008" y2="340" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+        <path d="M 968,452 H 1064 Q 1072,452 1072,444 V 376" fill="none" stroke="#4f5d75" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- Node: GitHub issue (input) -->
+        <rect x="64" y="304" width="160" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="64" y="304" width="160" height="72" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="144" y="336" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">GitHub issue</text>
+        <text x="144" y="356" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle">owner/repo#12</text>
+
+        <!-- Node: Agent -->
+        <rect x="264" y="304" width="184" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="264" y="304" width="184" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="356" y="336" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">issue2test agent</text>
+        <text x="356" y="356" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle">Claude Agent SDK</text>
+
+        <!-- Node: Playwright test -->
+        <rect x="488" y="304" width="168" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="488" y="304" width="168" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="572" y="336" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Playwright test</text>
+        <text x="572" y="356" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle">test_issue_N.py</text>
+
+        <!-- Node: Buggy build (focal) -->
+        <rect x="784" y="192" width="184" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="784" y="192" width="184" height="72" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="876" y="224" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Buggy build</text>
+        <text x="876" y="244" fill="#bf4520" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle">must fail: exit 1</text>
+
+        <!-- Node: Fixed build (focal) -->
+        <rect x="784" y="304" width="184" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="784" y="304" width="184" height="72" rx="6" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+        <text x="876" y="336" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Fixed build</text>
+        <text x="876" y="356" fill="#bf4520" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle">must pass: exit 0</text>
+
+        <!-- Node: LLM judge -->
+        <rect x="784" y="416" width="184" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="784" y="416" width="184" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="876" y="448" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">LLM judge</text>
+        <text x="876" y="468" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle">would you merge it?</text>
+
+        <!-- Node: Gate -->
+        <rect x="1008" y="304" width="128" height="72" rx="6" fill="#f5f5f5"/>
+        <rect x="1008" y="304" width="128" height="72" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="1072" y="336" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Gate</text>
+        <text x="1072" y="356" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace" text-anchor="middle">thresholds.json</text>
+
+        <!-- Repo link -->
+        <text x="64" y="560" fill="#4f5d75" font-size="12" font-family="'Geist Mono', monospace">github.com/naelmarwan1/issue2test</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
